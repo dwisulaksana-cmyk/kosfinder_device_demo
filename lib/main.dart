@@ -1,4 +1,4 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'cloud_config.dart';
@@ -10,7 +10,7 @@ Future<void> main() async {
   if (CloudConfig.enabled) {
     await Supabase.initialize(
       url: CloudConfig.url,
-      anonKey: CloudConfig.publishableKey,
+      publishableKey: CloudConfig.publishableKey,
     );
   }
 
@@ -25,10 +25,7 @@ class KosFinderDeviceApp extends StatelessWidget {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       title: 'KosFinder - Device Demo',
-      theme: ThemeData(
-        useMaterial3: true,
-        colorSchemeSeed: Colors.teal,
-      ),
+      theme: ThemeData(useMaterial3: true, colorSchemeSeed: Colors.teal),
       home: const DeviceDemoPage(),
     );
   }
